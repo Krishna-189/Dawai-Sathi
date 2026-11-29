@@ -1,0 +1,43 @@
+{
+  "id": "clear",
+  "label": "Parchi 1 (saaf)",
+  "status": "ok",
+  "medicines": [
+    {
+      "id": "telmisartan-40",
+      "name": "Telmisartan 40 mg",
+      "speechName": "टेल्मिसार्टन",
+      "dosage": "40 mg",
+      "timeOfDay": "morning",
+      "frequency": "daily",
+      "foodInstruction": "Khaane ke baad",
+      "doseTimes": ["08:00"],
+      "sourceText": "Tab Telmisartan 40 mg — Subah khaane ke baad (08:00)",
+      "confidence": "high"
+    },
+    {
+      "id": "metformin-500",
+      "name": "Metformin 500 mg",
+      "speechName": "मेटफॉर्मिन",
+      "dosage": "500 mg",
+      "timeOfDay": "afternoon_night",
+      "frequency": "daily",
+      "foodInstruction": "Khaane ke baad",
+      "doseTimes": ["14:00", "21:00"],
+      "sourceText": "Tab Metformin 500 mg — Dopahar aur raat khaane ke baad (14:00, 21:00)",
+      "confidence": "high"
+    },
+    {
+      "id": "vitamin-d3",
+      "name": "Vitamin D3",
+      "speechName": "विटामिन डी थ्री",
+      "dosage": "60,000 IU",
+      "timeOfDay": null,
+      "frequency": "weekly",
+      "foodInstruction": "Khaane ke baad",
+      "doseTimes": [],
+      "sourceText": "Cap Vitamin D3 — Hafte mein ek baar (samay nahi likha)",
+      "confidence": "high"
+    }
+  ]
+}

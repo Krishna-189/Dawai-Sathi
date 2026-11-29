@@ -1,0 +1,31 @@
+{
+  "id": "missing_time",
+  "label": "Parchi 2 (samay nahi likha)",
+  "status": "ok",
+  "medicines": [
+    {
+      "id": "amlodipine-5",
+      "name": "Amlodipine 5 mg",
+      "speechName": "एम्लोडिपिन",
+      "dosage": "5 mg",
+      "timeOfDay": "morning",
+      "frequency": "daily",
+      "foodInstruction": "Khaane ke baad",
+      "doseTimes": ["08:00"],
+      "sourceText": "Tab Amlodipine 5 mg — Subah khaane ke baad (08:00)",
+      "confidence": "high"
+    },
+    {
+      "id": "atorvastatin-10",
+      "name": "Atorvastatin 10 mg",
+      "speechName": "एटोरवास्टेटिन",
+      "dosage": "10 mg",
+      "timeOfDay": null,
+      "frequency": null,
+      "foodInstruction": "Khaane ke baad",
+      "doseTimes": [],
+      "sourceText": "Tab Atorvastatin 10 mg — Samay aur frequency nahi likhi",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "unclear",
+  "label": "Parchi 3 (dhundhli)",
+  "status": "unclear",
+  "medicines": [
+    {
+      "id": "unclear-med",
+      "name": "Asaf naam",
+      "speechName": "अस्पष्ट दवाई",
+      "dosage": null,
+      "timeOfDay": null,
+      "frequency": null,
+      "foodInstruction": null,
+      "doseTimes": [],
+      "sourceText": "Dhundhla likha hua hai — padha nahi ja sakta",
+      "confidence": "low"
+    }
+  ]
+}
