@@ -69,8 +69,8 @@ export function App() {
       </header>
 
       {/* Main frosted glass panel containing both phones and control strip */}
-      <section className="relative z-10 w-full max-w-[920px] rounded-panel bg-white/10 backdrop-blur-xl border border-white/15 shadow-2xl px-5 sm:px-8 pt-5 pb-4 flex flex-col items-center gap-4">
-        <div className="w-full flex items-start justify-center gap-6 lg:gap-10 flex-wrap">
+      <section className="relative z-10 w-full max-w-[960px] rounded-panel bg-white/10 backdrop-blur-xl border border-white/15 shadow-2xl px-5 sm:px-8 pt-5 pb-4 flex flex-col items-center gap-4">
+        <div className="w-full flex items-start justify-center gap-6 lg:gap-14 flex-wrap">
           {showPatientPhone ? (
             <Phone
               label={SCREEN_TEXTS.patientPanelLabel(state.profile.patientName)}

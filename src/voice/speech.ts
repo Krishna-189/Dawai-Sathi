@@ -1,3 +1,5 @@
+import { toDevanagariSpeech } from '../core/texts';
+
 export type VoiceSupportStatus = 'ok' | 'no-speech' | 'no-mic' | 'mic-denied';
 
 export interface SpeechCallbacks {
@@ -66,6 +68,31 @@ export function unlockSpeechSynthesis(): boolean {
   }
 }
 
+function pickHindiVoice(): SpeechSynthesisVoice | null {
+  const voices = window.speechSynthesis.getVoices();
+  return (
+    voices.find((v) => v.lang.toLowerCase() === 'hi-in') ??
+    voices.find((v) => v.lang.toLowerCase().startsWith('hi')) ??
+    null
+  );
+}
+
+function getVoicesReady(onReady: () => void): void {
+  if (window.speechSynthesis.getVoices().length > 0) {
+    onReady();
+    return;
+  }
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    window.speechSynthesis.removeEventListener?.('voiceschanged', finish);
+    onReady();
+  };
+  window.speechSynthesis.addEventListener?.('voiceschanged', finish);
+  setTimeout(finish, 250);
+}
+
 export function speakHindi(text: string, callbacks?: SpeechCallbacks): void {
   if (!isSpeechSynthesisSupported()) {
     callbacks?.onError?.();
@@ -73,23 +100,31 @@ export function speakHindi(text: string, callbacks?: SpeechCallbacks): void {
   }
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'hi-IN';
-    utterance.rate = 0.95;
+    const spokenText = toDevanagariSpeech(text);
+    getVoicesReady(() => {
+      try {
+        const utterance = new SpeechSynthesisUtterance(spokenText);
+        utterance.lang = 'hi-IN';
+        utterance.rate = 0.85;
+        utterance.pitch = 1;
+        utterance.volume = 1;
 
-    const voices = window.speechSynthesis.getVoices();
-    const hiVoice = voices.find((v) => v.lang.toLowerCase().startsWith('hi'));
-    if (hiVoice) {
-      utterance.voice = hiVoice;
-    }
+        const hiVoice = pickHindiVoice();
+        if (hiVoice) {
+          utterance.voice = hiVoice;
+        }
 
-    utterance.onend = () => {
-      callbacks?.onEnd?.();
-    };
-    utterance.onerror = () => {
-      callbacks?.onError?.();
-    };
-    window.speechSynthesis.speak(utterance);
+        utterance.onend = () => {
+          callbacks?.onEnd?.();
+        };
+        utterance.onerror = () => {
+          callbacks?.onError?.();
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        callbacks?.onError?.();
+      }
+    });
   } catch {
     callbacks?.onError?.();
   }

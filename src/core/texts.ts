@@ -136,3 +136,23 @@ export const SPEECH_TEXTS = {
   refusal: 'यह मुझे नहीं पता। कृपया अपने डॉक्टर या फार्मासिस्ट से पूछें।',
   unclearSpeech: 'माफ़ कीजिए, मैं समझा नहीं। कृपया दोबारा बोलिए।',
 };
+
+const SPEECH_WORD_MAP: Array<[RegExp, string]> = [
+  [/\b60,?000\s*iu\b/gi, 'साठ हजार आई यू'],
+  [/\b500\s*mg\b/gi, 'पाँच सौ मिलीग्राम'],
+  [/\b40\s*mg\b/gi, 'चालीस मिलीग्राम'],
+  [/\b10\s*mg\b/gi, 'दस मिलीग्राम'],
+  [/\b5\s*mg\b/gi, 'पाँच मिलीग्राम'],
+  [/\bmg\b/gi, 'मिलीग्राम'],
+  [/\biu\b/gi, 'आई यू'],
+  [/\btab\b/gi, 'तब'],
+  [/\bcap\b/gi, 'कैप्सूल'],
+];
+
+export function toDevanagariSpeech(text: string): string {
+  let out = text;
+  for (const [pattern, replacement] of SPEECH_WORD_MAP) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}

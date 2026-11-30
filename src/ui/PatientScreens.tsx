@@ -29,6 +29,113 @@ import {
   X,
 } from './Icons';
 
+const HOURS_12 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const MINUTES_STEP_5 = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55'];
+
+function parse24hTo12h(value: string): { hour: string; minute: string; ampm: 'AM' | 'PM' | '' } {
+  if (!value || !value.includes(':')) {
+    return { hour: '', minute: '', ampm: '' };
+  }
+  const [hStr, mStr] = value.split(':');
+  const h24 = Number.parseInt(hStr, 10);
+  const m = Number.parseInt(mStr, 10);
+  if (Number.isNaN(h24) || Number.isNaN(m)) {
+    return { hour: '', minute: '', ampm: '' };
+  }
+  const ampm: 'AM' | 'PM' = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  const snappedMin = String(Math.floor(m / 5) * 5).padStart(2, '0');
+  return { hour: String(h12), minute: snappedMin, ampm };
+}
+
+function to24hString(hour: string, minute: string, ampm: 'AM' | 'PM' | ''): string {
+  if (!hour || !minute || !ampm) return '';
+  let h = Number.parseInt(hour, 10);
+  if (ampm === 'AM') {
+    if (h === 12) h = 0;
+  } else if (h !== 12) {
+    h += 12;
+  }
+  return `${String(h).padStart(2, '0')}:${minute}`;
+}
+
+interface TimePicker12hProps {
+  value: string;
+  ariaLabel: string;
+  onChange: (nextHHMM: string) => void;
+}
+
+function TimePicker12h({ value, ariaLabel, onChange }: TimePicker12hProps) {
+  const parsed = parse24hTo12h(value);
+  const [hour, setHour] = useState(parsed.hour);
+  const [minute, setMinute] = useState(parsed.minute);
+  const [ampm, setAmpm] = useState<'AM' | 'PM' | ''>(parsed.ampm);
+
+  useEffect(() => {
+    const next = parse24hTo12h(value);
+    setHour(next.hour);
+    setMinute(next.minute);
+    setAmpm(next.ampm);
+  }, [value]);
+
+  function handlePartChange(
+    nextHour: string,
+    nextMinute: string,
+    nextAmpm: 'AM' | 'PM' | ''
+  ) {
+    setHour(nextHour);
+    setMinute(nextMinute);
+    setAmpm(nextAmpm);
+    const formatted = to24hString(nextHour, nextMinute, nextAmpm);
+    if (formatted) {
+      onChange(formatted);
+    }
+  }
+
+  return (
+    <div className="flex items-center gap-1.5 flex-1 min-w-0" aria-label={ariaLabel}>
+      <select
+        aria-label={`${ariaLabel} hour`}
+        value={hour}
+        onChange={(e) => handlePartChange(e.target.value, minute, ampm)}
+        className="flex-1 min-w-0 rounded-2xl border border-ink/15 bg-screen px-1.5 py-2.5 text-[15px] font-semibold text-ink"
+      >
+        <option value="">Hr</option>
+        {HOURS_12.map((h) => (
+          <option key={h} value={String(h)}>
+            {h}
+          </option>
+        ))}
+      </select>
+      <select
+        aria-label={`${ariaLabel} minute`}
+        value={minute}
+        onChange={(e) => handlePartChange(hour, e.target.value, ampm)}
+        className="flex-1 min-w-0 rounded-2xl border border-ink/15 bg-screen px-1.5 py-2.5 text-[15px] font-semibold text-ink"
+      >
+        <option value="">Min</option>
+        {MINUTES_STEP_5.map((m) => (
+          <option key={m} value={m}>
+            {m}
+          </option>
+        ))}
+      </select>
+      <select
+        aria-label={`${ariaLabel} AM/PM`}
+        value={ampm}
+        onChange={(e) =>
+          handlePartChange(hour, minute, e.target.value as 'AM' | 'PM' | '')
+        }
+        className="flex-[1.3] min-w-0 rounded-2xl border border-ink/15 bg-screen px-1.5 py-2.5 text-[15px] font-semibold text-ink"
+      >
+        <option value="">AM/PM</option>
+        <option value="AM">AM</option>
+        <option value="PM">PM</option>
+      </select>
+    </div>
+  );
+}
+
 interface PatientScreensProps {
   state: AppState;
   voiceBanner: string | null;
@@ -377,15 +484,12 @@ export function PatientScreens({
                 {med.doseTimes.length === 0 ? (
                   <div className="flex items-center gap-2">
                     <Clock className="w-5 h-5 text-teal shrink-0" />
-                    <input
-                      type="time"
-                      aria-label={`${med.name} samay`}
+                    <TimePicker12h
+                      ariaLabel={`${med.name} samay`}
                       value=""
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        onUpdateDoseTimes(med.id, val ? [val] : []);
-                      }}
-                      className="flex-1 rounded-2xl border border-ink/15 bg-screen px-3.5 py-2.5 text-[20px] font-semibold"
+                      onChange={(val) =>
+                        onUpdateDoseTimes(med.id, val ? [val] : [])
+                      }
                     />
                   </div>
                 ) : (
@@ -393,12 +497,10 @@ export function PatientScreens({
                     {med.doseTimes.map((t, idx) => (
                       <div key={idx} className="flex items-center gap-2">
                         <Clock className="w-5 h-5 text-teal shrink-0" />
-                        <input
-                          type="time"
-                          aria-label={`${med.name} samay ${idx + 1}`}
+                        <TimePicker12h
+                          ariaLabel={`${med.name} samay ${idx + 1}`}
                           value={t}
-                          onChange={(e) => {
-                            const val = e.target.value;
+                          onChange={(val) => {
                             const next = [...med.doseTimes];
                             if (val) {
                               next[idx] = val;
@@ -408,7 +510,6 @@ export function PatientScreens({
                               onUpdateDoseTimes(med.id, next);
                             }
                           }}
-                          className="flex-1 rounded-2xl border border-ink/15 bg-screen px-3.5 py-2.5 text-[20px] font-semibold"
                         />
                       </div>
                     ))}
