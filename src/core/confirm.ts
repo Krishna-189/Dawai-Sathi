@@ -9,6 +9,7 @@ const YES_PHRASES = [
   'bilkul',
   'haan',
   'ha',
+  'ha maine le li hai',
   'ले ली है',
   'ले ली',
   'जी हाँ',

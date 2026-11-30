@@ -81,9 +81,9 @@ export const SCREEN_TEXTS = {
   callButton: 'Phone karein',
   familyReplyButton: 'Maine baat kar li',
   askingLine: (askNumber: number): string => {
-    if (askNumber <= 1) return 'Pehli baar poochh raha hoon: Dawai li?';
-    if (askNumber === 2) return 'Doosri baar poochh raha hoon: Dawai li?';
-    return 'Teesri baar poochh raha hoon: Dawai li?';
+    if (askNumber <= 1) return 'Pehli baar poochh rahi hoon: Dawai li?';
+    if (askNumber === 2) return 'Doosri baar poochh rahi hoon: Dawai li?';
+    return 'Teesri baar poochh rahi hoon: Dawai li?';
   },
   voiceUnsupportedBanner: 'Awaaz ke liye Chrome use karein',
   micDeniedBanner:
